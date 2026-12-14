@@ -242,6 +242,13 @@ body.sb-theme-dark,
     color: #F2F6F9;
     color-scheme: dark;
 }
+
+html.sufi-theme-light,
+html.sufi-theme-light body,
+.sb-theme-light,
+.sb-theme-light body {
+    color-scheme: light;
+}
 /* ============================================
    Focus visible – reduce outline on non-interactive elements
    ============================================
