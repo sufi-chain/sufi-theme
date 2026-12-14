@@ -124,6 +124,25 @@
     font-display: swap;
 }
 
+/* Vazirmatn Arabic subset (SIL OFL, fonts/vazirmatn/OFL.txt). The panel stack names this family. */
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("fonts/vazirmatn/vazirmatn-arabic-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("fonts/vazirmatn/vazirmatn-arabic-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
 /* Editor font-family marks from the RTL font dropdown */
 .sb-editor [style*="dirooz-fd"] { font-family: "Dirooz FD", sans-serif !important; }
 .sb-editor [style*="samim-fd"] { font-family: "Samim FD", sans-serif !important; }
@@ -156,6 +175,7 @@
 
     /* App shell top bar. Settings stick below it. 3.125rem matches .sufi-topbar min-height. */
     --sb-app-header-height: 3.125rem;
+    --sb-touch-target: 44px;
 
     /* Hoist the icon-rail tokens so an in-page settings rail can read them. */
     --sufi-icon-rail-bg: transparent;
@@ -221,6 +241,13 @@ body.sb-theme-dark,
     background-color: #101F2C;
     color: #F2F6F9;
     color-scheme: dark;
+}
+
+html.sufi-theme-light,
+html.sufi-theme-light body,
+.sb-theme-light,
+.sb-theme-light body {
+    color-scheme: light;
 }
 /* ============================================
    Focus visible – reduce outline on non-interactive elements
@@ -1293,6 +1320,27 @@ body:has(.sufi-app-shell--dual-sidebar) {
 [dir="rtl"] .sufi-icon-rail__toolbar:not(.sufi-icon-rail__toolbar--folded) .language-menu.sb-menu {
     left: auto;
     right: 70px;
+}
+
+/* A pinned panel sits over the 70px menu slot. Open the menu past the docked panel. */
+.sufi-dual-sidebar--pinned,
+.sufi-dual-sidebar--pinned .sufi-dual-sidebar__rail,
+.sufi-dual-sidebar--pinned .sufi-icon-rail,
+.sufi-dual-sidebar--pinned .sufi-icon-rail__toolbar {
+    overflow: visible;
+}
+
+.sufi-dual-sidebar--pinned .sufi-icon-rail__toolbar:not(.sufi-icon-rail__toolbar--folded) .language-menu.sb-menu,
+.sufi-dual-sidebar--pinned .sufi-icon-rail__utilities-panel--open,
+.sufi-dual-sidebar--pinned .sufi-icon-rail__toolbar:not(.sufi-icon-rail__toolbar--folded) .sb-menu {
+    inset-inline-start: calc(var(--sufi-sidebar-width, 60px) + var(--sufi-expand-panel-width, 260px) + var(--sb-space-3));
+    inset-inline-end: auto;
+    z-index: calc(var(--sb-z-fixed, 1030) + 20);
+}
+
+/* The startup cover sits over the rail. Keep the rail clickable while the page is still loading. */
+html:has(#sufi-startup-overlay:not(.sufi-startup-overlay--leaving)) .sufi-dual-sidebar {
+    z-index: 2147483647;
 }
 
 @keyframes language-menu-in {

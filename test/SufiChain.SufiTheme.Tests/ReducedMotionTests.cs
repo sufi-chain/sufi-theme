@@ -16,4 +16,19 @@ public class ReducedMotionTests
         Assert.Contains(".sufi-sidebar", block);
         Assert.Contains("transition: none !important", block);
     }
+
+    [Fact]
+    public void TouchTarget_Token_IsFortyFourPixels()
+    {
+        var css = File.ReadAllText(ThemeCssFiles.Find("src/SufiChain.SufiTheme.Blazor/wwwroot/sufi-theme.css"));
+        Assert.Contains("--sb-touch-target: 44px;", css);
+    }
+
+    [Fact]
+    public void LightTheme_SetsColorSchemeLight()
+    {
+        var css = File.ReadAllText(ThemeCssFiles.Find("src/SufiChain.SufiTheme.Blazor/wwwroot/sufi-theme.css"));
+        Assert.Contains("html.sufi-theme-light,", css);
+        Assert.Contains("color-scheme: light;", css);
+    }
 }
