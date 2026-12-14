@@ -16,4 +16,11 @@ public class ReducedMotionTests
         Assert.Contains(".sufi-sidebar", block);
         Assert.Contains("transition: none !important", block);
     }
+
+    [Fact]
+    public void TouchTarget_Token_IsFortyFourPixels()
+    {
+        var css = File.ReadAllText(ThemeCssFiles.Find("src/SufiChain.SufiTheme.Blazor/wwwroot/sufi-theme.css"));
+        Assert.Contains("--sb-touch-target: 44px;", css);
+    }
 }

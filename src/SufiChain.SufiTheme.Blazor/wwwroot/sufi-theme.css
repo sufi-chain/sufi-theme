@@ -175,6 +175,7 @@
 
     /* App shell top bar. Settings stick below it. 3.125rem matches .sufi-topbar min-height. */
     --sb-app-header-height: 3.125rem;
+    --sb-touch-target: 44px;
 
     /* Hoist the icon-rail tokens so an in-page settings rail can read them. */
     --sufi-icon-rail-bg: transparent;
